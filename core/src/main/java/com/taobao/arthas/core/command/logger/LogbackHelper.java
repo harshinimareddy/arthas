@@ -1,6 +1,5 @@
 package com.taobao.arthas.core.command.logger;
 
-import java.lang.reflect.Field;
 import java.security.CodeSource;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -29,7 +28,6 @@ import ch.qos.logback.core.pattern.PatternLayoutBase;
 public class LogbackHelper {
 
     private static boolean Logback = false;
-    private static Field headField, lengthOptionField;
     private static ILoggerFactory loggerFactoryInstance;
 
     static {
@@ -42,11 +40,7 @@ public class LogbackHelper {
                 if (loggerFactory instanceof LoggerContext) {
                     loggerFactoryInstance = loggerFactory;
 
-                    headField = PatternLayoutBase.class.getDeclaredField("head");
-                    headField.setAccessible(true);
 
-                    lengthOptionField = ThrowableProxyConverter.class.getDeclaredField("lengthOption");
-                    lengthOptionField.setAccessible(true);
 
                     Logback = true;
                 }
